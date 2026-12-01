@@ -12,11 +12,11 @@
 		"canvas": "^3.2.3",
 		"hono": "^4.13.17",
 		"pluralize": "^8.0.0",
-		"sharp": "^0.35.5"
+		"sharp": "^0.35.6"
 	},
 	"description": "Backend service for grant.codes powered by postr",
 	"devDependencies": {
-		"@types/node": "^26.6.6",
+		"@types/node": "^26.6.11",
 		"tsx": "^4.23.15",
 		"typescript": "^7.0.2"
 	},
