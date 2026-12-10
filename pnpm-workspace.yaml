@@ -9,10 +9,10 @@ allowBuilds:
   unrs-resolver: true
 blockExoticSubdeps: false
 minimumReleaseAgeExclude:
-  - '@postr/astro@0.1.0-alpha.9'
-  - '@postr/core@2.0.0-alpha.8'
-  - '@postr/plugin-feeds@2.0.0-alpha.8'
-  - '@postr/plugin-webmention-endpoint@2.0.0-alpha.8'
-  - '@postr/syndicator-instagram@3.0.0-alpha.8'
-  - '@postr/syndicator-superfeedr@3.0.0-alpha.8'
-  - '@postr/syndicator-telegram@2.0.0-alpha.8'
+  - '@postr/astro@1.0.0-alpha.10'
+  - '@postr/core@2.0.0-alpha.11'
+  - '@postr/plugin-feeds@2.0.0-alpha.11'
+  - '@postr/plugin-webmention-endpoint@2.0.0-alpha.11'
+  - '@postr/syndicator-instagram@3.0.0-alpha.10'
+  - '@postr/syndicator-superfeedr@3.0.0-alpha.10'
+  - '@postr/syndicator-telegram@2.0.0-alpha.11'

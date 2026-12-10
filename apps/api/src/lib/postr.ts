@@ -80,7 +80,9 @@ export const postr = createPostr({
 		},
 	},
 	auth: {
-		// Requires IndieKey legacy mode (opaque tokens verified via GET /token).
+		// IndieKey JWTs are verified locally against the issuer's jwks_uri.
+		issuer: "https://indiekey.id/s/fj2eb0bxsgcsgfm0/",
+		// Fallback for opaque tokens while IndieKey's legacy GET /token check is on.
 		tokenEndpoint: "https://indiekey.id/token",
 		dangerousToken: env.MICROPUB_TOKEN,
 		dangerousAllowAll: isDev,

@@ -107,6 +107,15 @@ describe("Server Integration", () => {
 		assert.ok(data.items.length >= 1);
 	});
 
+	it("should reject an invalid Micropub token with 403", { timeout: 15000 }, async () => {
+		for (const token of ["not-a-real-token", "aaa.bbb.ccc"]) {
+			const response = await fetch(`${baseUrl}/micropub?q=source`, {
+				headers: { Authorization: `Bearer ${token}` },
+			});
+			assert.strictEqual(response.status, 403);
+		}
+	});
+
 	it("should redirect .well-known to Bridgy Fed", { timeout: 5000 }, async () => {
 		const response = await fetch(
 			`${baseUrl}/.well-known/webfinger?resource=acct:grant@grant.codes`,
