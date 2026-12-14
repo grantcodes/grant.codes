@@ -16,8 +16,8 @@
 	},
 	"description": "Backend service for grant.codes powered by postr",
 	"devDependencies": {
-		"@types/node": "^26.6.11",
-		"tsx": "^4.23.15",
+		"@types/node": "^26.6.12",
+		"tsx": "^4.23.16",
 		"typescript": "^7.0.2"
 	},
 	"license": "ISC",
