@@ -236,11 +236,11 @@ importers:
         specifier: 2.0.0-alpha.11
         version: 2.0.0-alpha.11(@postr/core@2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12)))
       '@postr/syndicator-instagram':
-        specifier: 3.0.0-alpha.10
-        version: 3.0.0-alpha.10(@postr/core@2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12)))(@types/node@26.6.12)
+        specifier: 3.0.0-alpha.11
+        version: 3.0.0-alpha.11(@postr/core@2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12)))(@types/node@26.6.12)
       '@postr/syndicator-superfeedr':
-        specifier: 3.0.0-alpha.10
-        version: 3.0.0-alpha.10(@postr/core@2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12)))
+        specifier: 3.0.0-alpha.11
+        version: 3.0.0-alpha.11(@postr/core@2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12)))
       '@postr/syndicator-telegram':
         specifier: 2.0.0-alpha.11
         version: 2.0.0-alpha.11(@postr/core@2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12)))
@@ -282,8 +282,8 @@ importers:
         specifier: ^4.14.0
         version: 4.14.0(@types/react@19.2.13)(react@19.3.1)
       '@postr/astro':
-        specifier: 1.0.0-alpha.10
-        version: 1.0.0-alpha.10(@postr/core@2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12)))(astro@7.5.1(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
+        specifier: 1.0.0-alpha.11
+        version: 1.0.0-alpha.11(@postr/core@2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12)))(astro@7.5.1(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
       '@postr/core':
         specifier: 2.0.0-alpha.11
         version: 2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12))
@@ -1029,11 +1029,11 @@ packages:
   '@parse5/tools@0.3.0':
     resolution: {integrity: sha512-zxRyTHkqb7WQMV8kTNBKWb1BeOFUKXBXTBWuxg9H9hfvQB3IwP6Iw2U75Ia5eyRxPNltmY7E8YAlz6zWwUnjKg==}
 
-  '@postr/astro@1.0.0-alpha.10':
-    resolution: {integrity: sha512-v7aJU1mGyBKPkfBblPMogOLoqSrQCK/W0qjdXee7tTkZS/0Ze5IYN6F7+AX5+tzuRA51px6QGLXbcnpk4z+u1g==}
+  '@postr/astro@1.0.0-alpha.11':
+    resolution: {integrity: sha512-lnwAGHVdNNbFsjyypkpYC37NvVj6POhTRBpCoYGHB/FtEaNdlJ+TpmEGBSvtZZrQ4GSSDpw4Gnc6SS+fUQgopw==}
     engines: {node: '>=26'}
     peerDependencies:
-      '@postr/core': ^2.0.0-alpha.10
+      '@postr/core': ^2.0.0-alpha.11
       astro: ^6.0.0 || ^7.0.0
 
   '@postr/core@2.0.0-alpha.11':
@@ -1058,17 +1058,17 @@ packages:
     peerDependencies:
       '@postr/core': ^2.0.0-alpha.11
 
-  '@postr/syndicator-instagram@3.0.0-alpha.10':
-    resolution: {integrity: sha512-r55n7wuVFZVyZETmwGfQrD+CoNMBRnpxJWWSQ28XzpOP5jZ65kFIuPREMfX83dNTlCTSZsjqzXDukLCBULr6pQ==}
+  '@postr/syndicator-instagram@3.0.0-alpha.11':
+    resolution: {integrity: sha512-QpJjuHn5dhRjNOVoVZXhPvwtZtEV1ryPoyT43NXaoRcFuFJEYcMniI4oBGhjvIuQBjvPzGeEaY+o/6Eslrp1Iw==}
     engines: {node: '>=26'}
     peerDependencies:
-      '@postr/core': ^2.0.0-alpha.10
+      '@postr/core': ^2.0.0-alpha.11
 
-  '@postr/syndicator-superfeedr@3.0.0-alpha.10':
-    resolution: {integrity: sha512-GXbkoybUHryhrj6EBV8yUN/mVKGZ+79End3iGVxdkg73pr0qELEyo6NQD55kFd70+3rSmHSsrkGle2E1fkn/Ew==}
+  '@postr/syndicator-superfeedr@3.0.0-alpha.11':
+    resolution: {integrity: sha512-UF2i2WG49MtFpfxOZkvec8qbPNTs0oKPdWGil9GU6QqLiM7ZYue5nQKypuONEYo8wavPAtL70Z0uUmjD4ZEYWA==}
     engines: {node: '>=26'}
     peerDependencies:
-      '@postr/core': ^2.0.0-alpha.10
+      '@postr/core': ^2.0.0-alpha.11
 
   '@postr/syndicator-telegram@2.0.0-alpha.11':
     resolution: {integrity: sha512-hQuvfuHL76t/854Z2UsrdsauKsgJeBxa/QELk1Bab7Upb1bzEhtNAwKWeSyEe411uU2hwpDFIs6i2YeFJABZMw==}
@@ -4156,7 +4156,7 @@ snapshots:
     dependencies:
       parse5: 7.3.0
 
-  '@postr/astro@1.0.0-alpha.10(@postr/core@2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12)))(astro@7.5.1(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))':
+  '@postr/astro@1.0.0-alpha.11(@postr/core@2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12)))(astro@7.5.1(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
       '@postr/core': 2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12))
       astro: 7.5.1(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1)
@@ -4237,7 +4237,7 @@ snapshots:
     dependencies:
       '@postr/core': 2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12))
 
-  '@postr/syndicator-instagram@3.0.0-alpha.10(@postr/core@2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12)))(@types/node@26.6.12)':
+  '@postr/syndicator-instagram@3.0.0-alpha.11(@postr/core@2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12)))(@types/node@26.6.12)':
     dependencies:
       '@postr/core': 2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12))
       instagram-private-api: 1.46.1
@@ -4247,7 +4247,7 @@ snapshots:
       - re2
       - supports-color
 
-  '@postr/syndicator-superfeedr@3.0.0-alpha.10(@postr/core@2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12)))':
+  '@postr/syndicator-superfeedr@3.0.0-alpha.11(@postr/core@2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12)))':
     dependencies:
       '@postr/core': 2.0.0-alpha.11(canvas@3.2.5)(sharp@0.35.6(@types/node@26.6.12))
 
