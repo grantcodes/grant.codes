@@ -10,16 +10,16 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.14",
-    "@grantcodes/astro": "^1.6.0",
+    "@astrojs/node": "^11.2.0",
+    "@grantcodes/astro": "^1.13.0",
     "@grantcodes/themer": "^2.0.0",
-    "@grantcodes/ui": "^4.6.0",
-    "@postr/astro": "1.0.0-alpha.10",
+    "@grantcodes/ui": "^4.14.0",
+    "@postr/astro": "1.0.0-alpha.11",
     "@postr/core": "2.0.0-alpha.11",
-    "astro": "^7.4.13",
+    "astro": "^7.5.1",
     "leaflet": "^1.9.4",
     "lit": "^3.3.3",
-    "lucide-static": "^1.84.0"
+    "lucide-static": "^1.91.0"
   },
   "prettier": {
     "semi": false,

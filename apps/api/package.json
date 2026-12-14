@@ -6,18 +6,18 @@
 		"@postr/core": "2.0.0-alpha.11",
 		"@postr/plugin-feeds": "2.0.0-alpha.11",
 		"@postr/plugin-webmention-endpoint": "2.0.0-alpha.11",
-		"@postr/syndicator-instagram": "3.0.0-alpha.10",
-		"@postr/syndicator-superfeedr": "3.0.0-alpha.10",
+		"@postr/syndicator-instagram": "3.0.0-alpha.11",
+		"@postr/syndicator-superfeedr": "3.0.0-alpha.11",
 		"@postr/syndicator-telegram": "2.0.0-alpha.11",
-		"canvas": "^3.2.3",
+		"canvas": "^3.2.5",
 		"hono": "^4.13.23",
 		"pluralize": "^8.0.0",
 		"sharp": "^0.35.6"
 	},
 	"description": "Backend service for grant.codes powered by postr",
 	"devDependencies": {
-		"@types/node": "^26.6.11",
-		"tsx": "^4.23.15",
+		"@types/node": "^26.6.12",
+		"tsx": "^4.23.16",
 		"typescript": "^7.0.2"
 	},
 	"license": "ISC",
