@@ -3,7 +3,6 @@
 import { site } from '../lib/site'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import Post from './Post.astro'
-import { GrantCodesPagination } from '@grantcodes/ui/components/pagination/index.js'
 import { getUpdates, UPDATES_PER_PAGE } from '../lib/updates'
 
 export interface Props {
@@ -16,6 +15,7 @@ const totalPages = Math.max(Math.ceil(posts.length / UPDATES_PER_PAGE), 1)
 const pagePosts = posts.slice((page - 1) * UPDATES_PER_PAGE, page * UPDATES_PER_PAGE)
 const pageHref = (n: number) => (n === 1 ? '/updates' : `/updates/page/${n}`)
 const title = page === 1 ? 'Updates' : `Updates page ${page}`
+import Pagination from './Pagination.astro'
 ---
 
 <BaseLayout title={title} canonicalUrl={`${site.url}${pageHref(page)}`}>
@@ -26,11 +26,9 @@ const title = page === 1 ? 'Updates' : `Updates page ${page}`
   </div>
 
   {totalPages > 1 && (
-    <GrantCodesPagination
-      previousHref={page > 1 ? pageHref(page - 1) : ''}
-      nextHref={page < totalPages ? pageHref(page + 1) : ''}
-      page={page}
-      pages={totalPages}
+    <Pagination
+      previous={page > 1 ? pageHref(page - 1) : ''}
+      next={page < totalPages ? pageHref(page + 1) : ''}
     />
   )}
 </BaseLayout>

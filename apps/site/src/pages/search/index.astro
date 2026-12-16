@@ -22,7 +22,6 @@
 
 import { site } from '../../lib/site'
 import BaseLayout from '../../layouts/BaseLayout.astro'
-import { GrantCodesCard } from '@grantcodes/ui/components/card/index.js'
 import { Search } from 'lucide-static'
 
 const siteUrl = site.url
@@ -36,7 +35,7 @@ const searchQuery = Astro.url.searchParams.get('q') || ''
 <BaseLayout title="Search" canonicalUrl={`${siteUrl}/search`}>
   <h2 class="page-title">Search</h2>
 
-  <GrantCodesCard>
+  <grantcodes-card>
     <form class="search search--page" method="GET" action="/search">
       <label for="search-page-input" class="screen-reader-text">Search posts</label>
       <input
@@ -53,7 +52,7 @@ const searchQuery = Astro.url.searchParams.get('q') || ''
         <grantcodes-icon style="font-size: 18px" set:html={Search}></grantcodes-icon>
       </button>
     </form>
-  </GrantCodesCard>
+  </grantcodes-card>
 
   <!-- Search results container -- populated by client JS -->
   <div
@@ -65,9 +64,9 @@ const searchQuery = Astro.url.searchParams.get('q') || ''
   >
     {
       !searchQuery ? (
-        <GrantCodesCard>
+        <grantcodes-card>
           <p>Enter a search term above to find posts across the site.</p>
-        </GrantCodesCard>
+        </grantcodes-card>
       ) : null
     }
     <noscript>
@@ -82,8 +81,6 @@ const searchQuery = Astro.url.searchParams.get('q') || ''
 </BaseLayout>
 
 <script>
-  // Results are rendered client-side, so their custom elements must be defined here too.
-  import '@grantcodes/ui/components/card/index.js'
   import { performSearch } from '../../lib/search-client'
   performSearch()
 </script>

@@ -7,8 +7,6 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import FullWidthLayout from '../layouts/FullWidthLayout.astro'
 import Post from '../components/Post.astro'
 import ArchiveSummary from '../components/ArchiveSummary.astro'
-import { GrantCodesCard } from '@grantcodes/ui/components/card/index.js'
-import { GrantCodesPagination } from '@grantcodes/ui/components/pagination/index.js'
 import { getMetadata } from '../lib/metadata'
 import {
   getArchiveMonths,
@@ -75,6 +73,7 @@ const typePosts = isYear
   : (await getArchivePosts()).filter((post) => post.postType === TYPE_SLUG_MAP[typeOrYear])
 const totalPages = Math.max(Math.ceil(typePosts.length / PER_PAGE), 1)
 const pagePosts = typePosts.slice(0, PER_PAGE)
+import Pagination from '../components/Pagination.astro'
 ---
 
 {isYear ? (
@@ -94,9 +93,9 @@ const pagePosts = typePosts.slice(0, PER_PAGE)
     <h2 class="page-title">{pageTitle}</h2>
 
     {pagePosts.length === 0 && (
-      <GrantCodesCard>
+      <grantcodes-card>
         <p>No posts found for {typeOrYear}.</p>
-      </GrantCodesCard>
+      </grantcodes-card>
     )}
 
     {pagePosts.length > 0 && (
@@ -108,12 +107,7 @@ const pagePosts = typePosts.slice(0, PER_PAGE)
         </div>
 
         {totalPages > 1 && (
-          <GrantCodesPagination
-            previousHref=""
-            nextHref={`/${typeOrYear}/page/2`}
-            page={1}
-            pages={totalPages}
-          />
+          <Pagination next={`/${typeOrYear}/page/2`} />
         )}
       </>
     )}

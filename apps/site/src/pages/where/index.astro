@@ -6,7 +6,6 @@ export const prerender = true
 
 import { site } from '../../lib/site'
 import FullWidthLayout from '../../layouts/FullWidthLayout.astro'
-import { GrantCodesCard } from '@grantcodes/ui/components/card/index.js'
 
 const home = { lat: 41.3874, lng: 2.1686, label: 'Barcelona, Spain' }
 ---
@@ -14,11 +13,11 @@ const home = { lat: 41.3874, lng: 2.1686, label: 'Barcelona, Spain' }
 <FullWidthLayout title="Where am I?" canonicalUrl={`${site.url}/where`} noindex={true}>
   <h1 class="page-title">Where am I?</h1>
 
-  <GrantCodesCard>
+  <grantcodes-card>
     <p id="where-status">
       {site.author.name} is based in <strong>{home.label}</strong>.
     </p>
-  </GrantCodesCard>
+  </grantcodes-card>
 
   <div
     id="where-map"

@@ -1,6 +1,5 @@
 ---
 // Year or month summary: stats, travel map, photos and writing, instead of every post.
-import { GrantCodesCard } from '@grantcodes/ui/components/card/index.js'
 import ArchiveStats from './ArchiveStats.astro'
 import TrackMap from './TrackMap.astro'
 import PhotosGallery from './PhotosGallery.astro'
@@ -34,7 +33,7 @@ const busiest = Math.max(1, ...months.map((month) => month.count))
 </header>
 
 {posts.length === 0 && tracks.length === 0 && (
-  <GrantCodesCard><p>No posts or location data for this period.</p></GrantCodesCard>
+  <grantcodes-card><p>No posts or location data for this period.</p></grantcodes-card>
 )}
 
 {posts.length > 0 && (

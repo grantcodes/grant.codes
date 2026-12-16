@@ -1,13 +1,12 @@
 ---
 // Uses page — hardware and software rundown
 // Ported from the legacy Next.js app/(default)/uses/page.tsx
-// Wave 6: migrated legacy .card blocks to SSR GrantCodesCard
+// Wave 6: migrated legacy .card blocks to grantcodes-card
 
 export const prerender = true
 
 import { site } from '../lib/site'
 import BaseLayout from '../layouts/BaseLayout.astro'
-import { GrantCodesCard } from '@grantcodes/ui/components/card/index.js'
 
 const siteUrl = site.url
 ---
@@ -16,7 +15,7 @@ const siteUrl = site.url
   <h1 class="page-title">Uses</h1>
   <p>A rundown of the hardware and software I use on a regular basis</p>
 
-  <GrantCodesCard>
+  <grantcodes-card>
     <h2>Hardware</h2>
 
     <h3 class="h4">Computers</h3>
@@ -57,9 +56,9 @@ const siteUrl = site.url
         unfortunately fragile and I've already replaced the screen in it.
       </dd>
     </dl>
-  </GrantCodesCard>
+  </grantcodes-card>
 
-  <GrantCodesCard>
+  <grantcodes-card>
     <h2>Software</h2>
 
     <h3 class="h4">Desktop Environment</h3>
@@ -146,7 +145,7 @@ const siteUrl = site.url
       <dt>Travel planning</dt>
       <dd><a href="https://www.tripit.com/">Tripit</a></dd>
     </dl>
-  </GrantCodesCard>
+  </grantcodes-card>
 </BaseLayout>
 
 <style>

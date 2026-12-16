@@ -1,0 +1,18 @@
+---
+// Previous/next links between pages of a list; leave out the one a page doesn't have.
+interface Props {
+  previous?: string
+  next?: string
+}
+
+const { previous, next } = Astro.props
+---
+
+<grantcodes-pagination>
+  {previous && (
+    <grantcodes-button slot="previous"><a href={previous} rel="prev">Previous</a></grantcodes-button>
+  )}
+  {next && (
+    <grantcodes-button slot="next"><a href={next} rel="next">Next</a></grantcodes-button>
+  )}
+</grantcodes-pagination>

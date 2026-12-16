@@ -22,8 +22,5 @@ export default defineConfig({
         'devbox.munchkin-beaver.ts.net',
       ],
     },
-    resolve: {
-      noExternal: ['@grantcodes/ui'],
-    },
   },
 })

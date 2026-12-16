@@ -8,7 +8,6 @@ import { site } from '../lib/site'
 import FullWidthLayout from '../layouts/FullWidthLayout.astro'
 import ProfilePhoto from '../components/ProfilePhoto.astro'
 import ProjectList from '../components/ProjectList.astro'
-import { GrantCodesButton } from '@grantcodes/ui/components/button/index.js'
 import { BriefcaseBusiness, Camera, GitFork, Globe, Mail } from 'lucide-static'
 import websites from '../data/websites.js'
 import skillsDataRaw from '../data/skills-data.js'
@@ -407,7 +406,7 @@ const upcomingWebsites = websites.slice(0, 6)
             <div class="about-subsection__content">
               <ProjectList projects={upcomingWebsites} />
               {websites.length > 6 && (
-                <GrantCodesButton href="/websites" style="margin-top: 1rem;">View All</GrantCodesButton>
+                <grantcodes-button style="margin-top: 1rem;"><a href="/websites">View All</a></grantcodes-button>
               )}
             </div>
           </div>
