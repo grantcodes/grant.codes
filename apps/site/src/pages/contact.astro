@@ -6,7 +6,6 @@ export const prerender = true
 
 import { site } from '../lib/site'
 import BaseLayout from '../layouts/BaseLayout.astro'
-import { GrantCodesCard } from '@grantcodes/ui/components/card/index.js'
 import { Camera, Code, Mail } from 'lucide-static'
 
 const siteUrl = site.url
@@ -20,7 +19,7 @@ const links = [
 <BaseLayout title="Contact" canonicalUrl={`${siteUrl}/contact`}>
   <h1 class="page-title">Get in touch!</h1>
 
-  <GrantCodesCard>
+  <grantcodes-card>
     <ul class="list-plain">
       {links.map((link) => (
         <li>
@@ -31,7 +30,7 @@ const links = [
         </li>
       ))}
     </ul>
-  </GrantCodesCard>
+  </grantcodes-card>
 </BaseLayout>
 
 <style>

@@ -40,13 +40,8 @@
         var(--g-color-background-subtle) 78%,
         transparent
     );
-    /* Contour rings: one shade of the day's colour, from a faint wash to full strength at the centre. */
-    --topography-layer-0: color-mix(in oklab, var(--day-main) 10%, var(--g-color-background-default));
-    --topography-layer-1: color-mix(in oklab, var(--day-main) 25%, var(--g-color-background-default));
-    --topography-layer-2: color-mix(in oklab, var(--day-main) 42%, var(--g-color-background-default));
-    --topography-layer-3: color-mix(in oklab, var(--day-main) 60%, var(--g-color-background-default));
-    --topography-layer-4: color-mix(in oklab, var(--day-main) 80%, var(--g-color-background-default));
-    --topography-layer-5: var(--day-main);
+    /* The shell's topography rings in the day's colour. */
+    --g-shape-color: var(--day-main);
 }
 
 html {
@@ -243,8 +238,8 @@ grantcodes-icon {
     text-underline-offset: 0.25em;
 }
 .site-menu {
-    --popover-inline-size: min(22rem, calc(100vw - 2rem));
-    --popover-max-inline-size: calc(100vw - 2rem);
+    --g-popover-inline-size: min(22rem, calc(100vw - 2rem));
+    --g-popover-max-inline-size: calc(100vw - 2rem);
 }
 .site-menu__links {
     display: grid;
@@ -354,50 +349,6 @@ grantcodes-icon {
     margin-top: 1rem;
 }
 
-/* ── Topography band: the day's palette as contour rings behind the top of every page ── */
-@keyframes topography-ring-enter {
-    from {
-        transform: scale(0.6);
-        opacity: 0;
-    }
-}
-.shell__topography {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-end: 0;
-    z-index: -1;
-    inline-size: min(46rem, 100%);
-    overflow: hidden;
-    pointer-events: none;
-}
-.topography-bg {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
-}
-@media (prefers-reduced-motion: no-preference) {
-    .topography-bg path {
-        animation: topography-ring-enter 1.2s both cubic-bezier(0.2, 0.7, 0.2, 1);
-        transform-origin: top right;
-    }
-    .topography-bg path:nth-child(2) { animation-delay: 0.08s; }
-    .topography-bg path:nth-child(3) { animation-delay: 0.16s; }
-    .topography-bg path:nth-child(4) { animation-delay: 0.24s; }
-    .topography-bg path:nth-child(5) { animation-delay: 0.32s; }
-    .topography-bg path:nth-child(6) { animation-delay: 0.4s; }
-}
-
-/* ── Posts ── */
-/* A post's photos are links (zoom, or the post in a card): grantcodes-gallery's ::slotted() rules can't reach an img inside one. */
-.post-photo img {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
-}
-.post-photo:not(:only-child) img {
-    aspect-ratio: 1;
-    object-fit: cover;
-}
 
 /* ── Post typography: one scale for titles and headings inside content ── */
 .post__title {

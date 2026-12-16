@@ -6,7 +6,6 @@ import { site } from '../../../../lib/site'
 import { getArchivePosts } from '../../../../lib/archive'
 import BaseLayout from '../../../../layouts/BaseLayout.astro'
 import Post from '../../../../components/Post.astro'
-import { GrantCodesPagination } from '@grantcodes/ui/components/pagination/index.js'
 import getCategories from '../../../../lib/categories'
 import { categorySlug as slugOf } from '../../../../lib/category-slug'
 
@@ -35,6 +34,7 @@ const nextPage = pageNum < totalPages ? pageNum + 1 : null
 const baseUrl = `/category/${categorySlug}`
 const prevHref = prevPage === 1 ? baseUrl : `${baseUrl}/page/${prevPage}`
 const nextHref = nextPage ? `${baseUrl}/page/${nextPage}` : ''
+import Pagination from '../../../../components/Pagination.astro'
 ---
 
 <BaseLayout title={pageTitle} canonicalUrl={`${siteUrl}${baseUrl}/page/${page}`}>
@@ -46,10 +46,8 @@ const nextHref = nextPage ? `${baseUrl}/page/${nextPage}` : ''
     ))}
   </div>
 
-  <GrantCodesPagination
-    previousHref={prevHref}
-    nextHref={nextHref}
-    page={pageNum}
-    pages={totalPages}
+  <Pagination
+    previous={prevHref}
+    next={nextHref}
   />
 </BaseLayout>

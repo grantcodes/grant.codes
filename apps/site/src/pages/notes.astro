@@ -12,8 +12,6 @@ import { site } from '../lib/site'
 import { getArchivePosts } from '../lib/archive'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import Post from '../components/Post.astro'
-import { GrantCodesCard } from '@grantcodes/ui/components/card/index.js'
-import { GrantCodesPagination } from '@grantcodes/ui/components/pagination/index.js'
 
 const siteUrl = site.url
 
@@ -26,15 +24,16 @@ const pageNotes = notes.slice(0, PER_PAGE)
 
 const prevHref = ''
 const nextHref = totalPages > 1 ? '/notes/page/2' : ''
+import Pagination from '../components/Pagination.astro'
 ---
 
 <BaseLayout title="Notes" canonicalUrl={`${siteUrl}/notes`}>
   <h2 class="page-title">Notes</h2>
 
   {pageNotes.length === 0 && (
-    <GrantCodesCard>
+    <grantcodes-card>
       <p>No notes found.</p>
-    </GrantCodesCard>
+    </grantcodes-card>
   )}
 
   {pageNotes.length > 0 && (
@@ -46,11 +45,9 @@ const nextHref = totalPages > 1 ? '/notes/page/2' : ''
       </div>
 
       {totalPages > 1 && (
-        <GrantCodesPagination
-          previousHref={prevHref}
-          nextHref={nextHref}
-          page={1}
-          pages={totalPages}
+        <Pagination
+          previous={prevHref}
+          next={nextHref}
         />
       )}
     </>

@@ -19,3 +19,6 @@ minimumReleaseAgeExclude:
   - '@postr/plugin-feeds@2.0.0-alpha.11'
   - '@postr/plugin-webmention-endpoint@2.0.0-alpha.11'
   - '@postr/syndicator-telegram@2.0.0-alpha.11'
+  - '@grantcodes/astro@5.0.0'
+  - '@grantcodes/style-dictionary@3.0.0'
+  - '@grantcodes/ui@6.0.0'

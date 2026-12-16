@@ -12,7 +12,6 @@ export const prerender = true
 
 import { site } from '../../lib/site'
 import BaseLayout from '../../layouts/BaseLayout.astro'
-import { GrantCodesCard } from '@grantcodes/ui/components/card/index.js'
 
 const siteUrl = site.url
 ---
@@ -20,12 +19,12 @@ const siteUrl = site.url
 <BaseLayout title="Slides" canonicalUrl={`${siteUrl}/slides`}>
   <h2 class="page-title">Presentations</h2>
 
-  <GrantCodesCard>
+  <grantcodes-card>
     <p>
       Slide presentations have been retired from the current site.
       The titles below are listed for reference only.
     </p>
-  </GrantCodesCard>
+  </grantcodes-card>
 
   <ul class="list-plain" style="margin-top: 1.5rem;">
     <li style="margin-bottom: 0.5rem;">

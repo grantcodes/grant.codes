@@ -1,13 +1,12 @@
 ---
 // Website detail page
 // Ported from the legacy Next.js app/(default)/websites/[website]/page.tsx
-// Wave 11: migrated to SSR GrantCodesCard with nav links in footer slot
+// Wave 11: migrated to grantcodes-card with nav links in footer slot
 
 export const prerender = true
 
 import { site } from '../../lib/site'
 import BaseLayout from '../../layouts/BaseLayout.astro'
-import { GrantCodesCard } from '@grantcodes/ui/components/card/index.js'
 import { ArrowLeft, ExternalLink } from 'lucide-static'
 import websites from '../../data/websites.js'
 
@@ -30,7 +29,7 @@ const { title, screenshot, url, content = '' } = website
 ---
 
 <BaseLayout title={title} canonicalUrl={`${siteUrl}/websites/${slug}`}>
-  <GrantCodesCard>
+  <grantcodes-card>
     <header >
       {screenshot && (
         <img
@@ -56,7 +55,7 @@ const { title, screenshot, url, content = '' } = website
         </a>
       )}
     </div>
-  </GrantCodesCard>
+  </grantcodes-card>
 </BaseLayout>
 
 <style>

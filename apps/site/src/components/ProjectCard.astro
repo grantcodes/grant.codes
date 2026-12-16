@@ -1,6 +1,5 @@
 ---
 // A project from data/websites.js: logo, name and one-line description, linking to its page.
-import { GrantCodesCard } from '@grantcodes/ui/components/card/index.js'
 
 export interface Props {
   project: { slug: string; title: string; description: string; thumbnail: string }
@@ -9,7 +8,7 @@ export interface Props {
 const { project } = Astro.props
 ---
 
-<GrantCodesCard class="project-card">
+<grantcodes-card class="project-card">
   <a class="project-card__link" href={`/websites/${project.slug}`}>
     <img class="project-card__logo" src={project.thumbnail} alt="" loading="lazy" />
     <span class="project-card__text">
@@ -17,7 +16,7 @@ const { project } = Astro.props
       <span class="project-card__description">{project.description}</span>
     </span>
   </a>
-</GrantCodesCard>
+</grantcodes-card>
 
 <style>
   .project-card__link {

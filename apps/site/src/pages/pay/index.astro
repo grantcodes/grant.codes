@@ -21,7 +21,6 @@ export const prerender = true
 
 import { site } from '../../lib/site'
 import BaseLayout from '../../layouts/BaseLayout.astro'
-import { GrantCodesCard } from '@grantcodes/ui/components/card/index.js'
 
 const siteUrl = site.url
 ---
@@ -29,7 +28,7 @@ const siteUrl = site.url
 <BaseLayout title="Pay Me!" canonicalUrl={`${siteUrl}/pay`}>
   <h2 class="page-title">Pay Me!</h2>
 
-  <GrantCodesCard>
+  <grantcodes-card>
     <p>Support my work and the things I create.</p>
 
     <p>Payment functionality (Stripe integration) is currently unavailable.
@@ -44,5 +43,5 @@ const siteUrl = site.url
       <code>/pay/monthly</code>
       — these are deferred pending Stripe re-integration.
     </p>
-  </GrantCodesCard>
+  </grantcodes-card>
 </BaseLayout>

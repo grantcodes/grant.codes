@@ -3,8 +3,7 @@
 // and zoom handling, and the pages it responds to show as embeds or link previews.
 import type { PostData } from '@postr/astro'
 import { EntryMedia, Post as Entry } from '@grantcodes/astro/post'
-import { GrantCodesGallery } from '@grantcodes/ui/components/gallery/index.js'
-import { GrantCodesPostContext } from '@grantcodes/ui/components/post/post-context.js'
+import { contextIcons } from '@grantcodes/ui/components/post/context-icons.js'
 import { citationOptions, contextLabels, contextsOf, displayUrl, first, mediaColumns, text, type Mf2Item } from '@grantcodes/ui/mf2'
 import PhotosGallery from './PhotosGallery.astro'
 import ResponseTarget from './ResponseTarget.astro'
@@ -32,7 +31,7 @@ const pick = (...keys: string[]): Mf2Item => ({
 const photos = compact ? post.photos.slice(0, 1) : post.photos
 const columns = mediaColumns(photos.length)
 const sizes = compact ? '(min-width: 44rem) 42rem, 100vw' : `(min-width: 48rem) ${46 / columns}rem, ${100 / columns}vw`
-const onPhotoError = onImageError('a')
+const onPhotoError = onImageError('figure')
 const children = await getChildren(post)
 
 const contexts = contextsOf(entry)
@@ -45,21 +44,18 @@ const rsvp = text(first(entry, 'rsvp'))
       const reference = post.references[url]
       const rich = !citation && hasResponseTarget(url, reference)
       return (
-        <GrantCodesPostContext type={type}>
-          {type === 'rsvp' ? <>RSVPed <span class="p-rsvp">{rsvp}</span> to </> : `${contextLabels[type]} `}
-          {/* A preview or citation carries the property itself, so the link must not repeat it. */}
-          <a class={citation || rich ? undefined : `u-${property}`} href={url}>{displayUrl(url)}</a>
-          {citation && (
-            <div slot="citation">
-              <Entry entry={citation} class={`u-${property} h-cite`} options={citationOptions(options)} />
-            </div>
-          )}
-          {rich && (
-            <div slot="citation">
-              <ResponseTarget url={url} entry={reference} relation={`u-${property}`} />
-            </div>
-          )}
-        </GrantCodesPostContext>
+        <div class="post-context" data-type={type}>
+          <div class="post-context__line">
+            <grantcodes-icon class="post-context__icon" aria-hidden="true" set:html={contextIcons[type]} />
+            <span class="post-context__label">
+              {type === 'rsvp' ? <>RSVPed <span class="p-rsvp">{rsvp}</span> to </> : `${contextLabels[type]} `}
+              {/* A preview or citation carries the property itself, so the link must not repeat it. */}
+              <a class={citation || rich ? undefined : `u-${property}`} href={url}>{displayUrl(url)}</a>
+            </span>
+          </div>
+          {citation && <Entry entry={citation} class={`u-${property} h-cite`} options={citationOptions(options)} />}
+          {rich && <ResponseTarget url={url} entry={reference} relation={`u-${property}`} />}
+        </div>
       )
     })}
   </Fragment>
@@ -67,35 +63,38 @@ const rsvp = text(first(entry, 'rsvp'))
   <Fragment slot="media">
     <EntryMedia entry={pick('featured')} />
     {photos.length > 0 && (
-      <GrantCodesGallery style={`--gallery-columns: ${columns}`}>
+      <grantcodes-gallery style={`--g-gallery-columns: ${columns}`}>
         {photos.map((photo) => {
           const image = photoImage(photo, compact ? '700' : '1800', sizes)
           // The srcset picks the copy to load; src stays the original, which is what u-photo reports.
           const src = image.srcset ? photo.url : image.src
           return (
-            <a
-              class="post-photo"
-              href={compact ? url : photo.url}
-              data-zoom={compact ? undefined : ''}
-              data-width={compact ? undefined : photo.width}
-              data-height={compact ? undefined : photo.height}
-            >
-              <img
-                class="u-photo"
-                src={src}
-                srcset={image.srcset}
-                sizes={image.sizes}
-                data-fallback={image.fallback}
-                width={image.width}
-                height={image.height}
-                onerror={onPhotoError}
-                alt={photo.alt ?? ''}
-                loading="lazy"
-              />
-            </a>
+            <figure>
+              <a href={compact ? url : photo.url}>
+                <img
+                  class="u-photo"
+                  src={src}
+                  srcset={image.srcset}
+                  sizes={image.sizes}
+                  data-fallback={image.fallback}
+                  width={image.width}
+                  height={image.height}
+                  onerror={onPhotoError}
+                  alt={photo.alt ?? ''}
+                  loading="lazy"
+                />
+              </a>
+            </figure>
           )
         })}
-      </GrantCodesGallery>
+        {/* A single post opens its photos full size in the gallery's lightbox; cards link to the post.
+            Spread: Astro drops a literal slot attribute from native elements in a named slot's content. */}
+        {!compact && (
+          <dialog {...{ slot: 'lightbox' }} closedby="any">
+            <img alt="" />
+          </dialog>
+        )}
+      </grantcodes-gallery>
     )}
     <EntryMedia entry={pick('video', 'audio')} />
     {children.length > 0 && <PhotosGallery posts={children} type="collection" />}
