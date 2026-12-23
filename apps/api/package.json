@@ -10,7 +10,7 @@
 		"@postr/syndicator-superfeedr": "3.0.0-alpha.11",
 		"@postr/syndicator-telegram": "2.0.0-alpha.11",
 		"canvas": "^3.2.5",
-		"hono": "^4.13.23",
+		"hono": "^4.13.26",
 		"pluralize": "^8.0.0",
 		"sharp": "^0.35.6"
 	},
