@@ -2,7 +2,7 @@
 	"author": "grant.codes",
 	"dependencies": {
 		"@grantcodes/themer": "^2.0.0",
-		"@hono/node-server": "^2.1.11",
+		"@hono/node-server": "^2.2.0",
 		"@postr/core": "2.0.0-alpha.11",
 		"@postr/plugin-feeds": "2.0.0-alpha.11",
 		"@postr/plugin-webmention-endpoint": "2.0.0-alpha.11",
@@ -10,7 +10,7 @@
 		"@postr/syndicator-superfeedr": "3.0.0-alpha.11",
 		"@postr/syndicator-telegram": "2.0.0-alpha.11",
 		"canvas": "^3.2.5",
-		"hono": "^4.13.23",
+		"hono": "^4.13.28",
 		"pluralize": "^8.0.0",
 		"sharp": "^0.35.6"
 	},
